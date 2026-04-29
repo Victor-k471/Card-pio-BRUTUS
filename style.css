@@ -1,0 +1,929 @@
+:root {
+  --bg: #0c0c0a;
+  --bg2: #111110;
+  --card: #161614;
+  --card2: #1c1c19;
+  --border: rgba(255, 255, 255, 0.06);
+  --orange: #e8692a;
+  --orange2: #f5873c;
+  --yellow: #f0b429;
+  --green: #7ec88a;
+  --text: #f0ece4;
+  --muted: #7a7770;
+  --glass: rgba(255, 255, 255, 0.04);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ========================
+   HEADER
+======================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12, 12, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.2rem;
+}
+
+.header-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.logo {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: 2px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.cart-btn {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+}
+
+.cart-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cart-badge.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ========================
+   HERO
+======================== */
+.hero {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(232, 105, 42, 0.12);
+  border: 1px solid rgba(232, 105, 42, 0.3);
+  color: var(--orange2);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+.hero h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3rem;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.hero h1 em {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: var(--orange);
+  font-size: 3.2rem;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+/* ========================
+   NAV TABS
+======================== */
+.nav-tabs {
+  max-width: 480px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.2rem;
+  display: block;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  margin-top: 8px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.tab-btn:hover:not(.active) {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* ========================
+   SECTION
+======================== */
+.section {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+.section-count {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ========================
+   BURGER CARD
+======================== */
+.burger-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+  position: relative;
+}
+
+.burger-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(232, 105, 42, 0.15);
+}
+
+.burger-card.featured {
+  border-color: rgba(232, 105, 42, 0.25);
+  background: linear-gradient(145deg, #1a1714, var(--card));
+}
+
+.featured-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.burger-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: #0e0e0c;
+  overflow: hidden;
+}
+
+.burger-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+  filter: brightness(0.9) saturate(1.1);
+}
+
+.burger-card:hover .burger-img-wrap img {
+  transform: scale(1.04);
+}
+
+.burger-img-wrap::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(transparent, var(--card));
+}
+
+.calories-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  color: var(--yellow);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(240, 180, 41, 0.2);
+}
+
+.burger-body {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.burger-name {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+.burger-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 0.8rem;
+}
+
+.burger-desc em {
+  font-style: normal;
+  color: rgba(240, 180, 41, 0.7);
+  font-weight: 500;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.stars i {
+  color: var(--yellow);
+  font-size: 0.7rem;
+}
+.stars span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.burger-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  color: var(--orange);
+}
+
+.price small {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-right: 0.1rem;
+}
+
+.add-btn {
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-btn:hover {
+  transform: scale(1.04);
+  background: var(--orange2);
+}
+.add-btn:active {
+  transform: scale(0.97);
+}
+
+.add-btn.added {
+  background: var(--green);
+  animation: pulse-green 0.4s ease;
+}
+
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(126, 200, 138, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(126, 200, 138, 0);
+  }
+}
+
+/* ========================
+   DRINK GRID
+======================== */
+.drinks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.drink-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: all 0.2s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.drink-card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 105, 42, 0.08),
+    transparent 70%
+  );
+  transition: transform 0.3s;
+}
+
+.drink-card:hover {
+  border-color: rgba(232, 105, 42, 0.2);
+  transform: translateY(-2px);
+}
+.drink-card:hover::before {
+  transform: scale(1.5);
+}
+
+.drink-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.drink-name {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.drink-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.drink-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+}
+
+.drink-price {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.1rem;
+  color: var(--orange);
+  letter-spacing: 0.3px;
+}
+
+.add-drink-btn {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.add-drink-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.add-drink-btn.added {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* ========================
+   CONTENT SECTIONS
+======================== */
+.content-section {
+  display: none;
+}
+.content-section.active {
+  display: block;
+}
+
+/* ========================
+   FLOAT CTA
+======================== */
+.float-cta {
+  position: fixed;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 150;
+  box-shadow: 0 8px 30px rgba(232, 105, 42, 0.4);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.float-cta.show {
+  transform: translateX(-50%) translateY(0);
+}
+.float-cta:hover {
+  background: var(--orange2);
+  box-shadow: 0 12px 40px rgba(232, 105, 42, 0.5);
+}
+
+/* ========================
+   TOAST
+======================== */
+.toast {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--card2);
+  border: 1px solid rgba(126, 200, 138, 0.3);
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  z-index: 300;
+  opacity: 0;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========================
+   CART DRAWER
+======================== */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cart-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  z-index: 201;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cart-overlay.open .cart-drawer {
+  transform: translateY(0);
+}
+
+.cart-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 0.8rem auto 0.5rem;
+  flex-shrink: 0;
+}
+
+.cart-header {
+  padding: 0.5rem 1.2rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.close-cart {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-cart:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cart-items {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.15rem;
+}
+
+.cart-item-price {
+  font-size: 0.75rem;
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.qty-btn {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.qty-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.qty-num {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1rem;
+  min-width: 16px;
+  text-align: center;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cart-empty i {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+  display: block;
+  opacity: 0.3;
+}
+
+.cart-footer {
+  padding: 1rem 1.2rem 1.5rem;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.cart-total-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.cart-total-val {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.cart-mesa {
+  display: block;
+  margin-bottom: 12px;
+  gap: 4px;
+}
+
+.cart-mesa label {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.cart-mesa input {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #111;
+  color: #fff;
+  outline: none;
+}
+
+.cart-mesa input:focus {
+  border-color: #00ff95;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.whatsapp-btn {
+  width: 100%;
+  background: #25d366;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.whatsapp-btn:hover {
+  background: #20bd58;
+  transform: scale(1.01);
+}
+.whatsapp-btn:active {
+  transform: scale(0.99);
+}
+
+/* ========================
+   UTILS
+======================== */
+.glow-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--green);
+  margin-right: 0.3rem;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ========================
+   SCROLLBAR
+======================== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (min-width: 500px) {
+  .cart-drawer {
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    max-width: 480px;
+  }
+  .cart-overlay.open .cart-drawer {
+    transform: translateX(-50%) translateY(0);
+  }
+}

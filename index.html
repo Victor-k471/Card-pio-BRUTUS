@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRUTUS BURGER — Cardápio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========================
+     HEADER
+======================== -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">BRUTUS<span>.</span>BURGER</div>
+        <button class="cart-btn" onclick="toggleCart()" title="Meu Pedido">
+          <i class="fas fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================
+     HERO
+======================== -->
+    <div class="hero">
+      <div class="hero-tag">
+        <span class="glow-dot"></span>
+        <span id="texto-status">Carregando...</span>
+      </div>
+      <h1>SMASH<br /><em>& Grind</em></h1>
+      <p>
+        Artesanal, intenso e sem frescura. Cada burger feito na hora, do jeito
+        que tem que ser.
+      </p>
+    </div>
+
+    <!-- ========================
+     NAV TABS
+======================== -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showSection('burgers', this)">
+        🍔 Burgers
+      </button>
+      <button class="tab-btn" onclick="showSection('bebidas', this)">
+        🥤 Bebidas
+      </button>
+      <button class="tab-btn" onclick="showSection('cervejas', this)">
+        🍺 Cervejas
+      </button>
+      <button class="tab-btn" onclick="showSection('sodas', this)">
+        🫧 Sodas
+      </button>
+    </div>
+
+    <!-- ========================
+     BURGERS
+======================== -->
+    <div class="content-section active" id="burgers">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">NOSSOS BURGERS</span>
+          <span class="section-count">6 opções</span>
+        </div>
+
+        <!-- BRUTUS CLASSIC -->
+        <div class="burger-card featured">
+          <div class="featured-badge">⭐ Mais Pedido</div>
+          <div class="burger-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"
+              alt="Brutus Classic"
+            />
+            <div class="calories-tag">720 kcal</div>
+          </div>
+          <div class="burger-body">
+            <div class="burger-name">BRUTUS CLASSIC</div>
+            <div class="burger-desc">
+              Pão brioche amanteigado e tostado, blend artesanal de
+              <em>180g angus + fraldinha</em>, queijo cheddar inglês derretido
+              na chapa, alface americana, tomate salsa, cebola roxa marinada e
+              nosso <em>molho secreto da casa</em>.
+            </div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+              <span>5.0 (284 avaliações)</span>
+            </div>
+            <div class="burger-footer">
+              <div class="price"><small>R$</small>42,90</div>
+              <button
+                class="add-btn"
+                onclick="addToCart('Brutus Classic', 42.9, this)"
+              >
+                <i class="fas fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACON INFERNO -->
+        <div class="burger-card">
+          <div class="burger-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80"
+              alt="Bacon Inferno"
+            />
+            <div class="calories-tag">890 kcal</div>
+          </div>
+          <div class="burger-body">
+            <div class="burger-name">BACON INFERNO</div>
+            <div class="burger-desc">
+              Pão potato macio, duplo smash <em>200g cada</em>, bacon defumado
+              em tiras largas crocantes, queijo pepper jack derretido, jalapeños
+              em conserva, maionese de chipotle e cebola caramelizada.
+              <em>Picância nível médio.</em>
+            </div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star-half-alt"></i>
+              <span>4.8 (197 avaliações)</span>
+            </div>
+            <div class="burger-footer">
+              <div class="price"><small>R$</small>52,90</div>
+              <button
+                class="add-btn"
+                onclick="addToCart('Bacon Inferno', 52.9, this)"
+              >
+                <i class="fas fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE GODMOTHER -->
+        <div class="burger-card">
+          <div class="burger-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1586816001966-79b736744398?w=600&q=80"
+              alt="The Godmother"
+            />
+            <div class="calories-tag">640 kcal</div>
+          </div>
+          <div class="burger-body">
+            <div class="burger-name">THE GODMOTHER</div>
+            <div class="burger-desc">
+              Pão de leite grelhado, blend <em>180g de costela + acém</em>,
+              queijo brie cremoso, geleia de pimenta artesanal, rúcula fresca,
+              tomate confit e aioli de alho negro. Sofisticação em cada mordida.
+            </div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+              <span>4.9 (156 avaliações)</span>
+            </div>
+            <div class="burger-footer">
+              <div class="price"><small>R$</small>54,90</div>
+              <button
+                class="add-btn"
+                onclick="addToCart('The Godmother', 54.9, this)"
+              >
+                <i class="fas fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMASH DUPLO -->
+        <div class="burger-card">
+          <div class="burger-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1551615593-ef5fe247e8f7?w=600&q=80"
+              alt="Smash Duplo"
+            />
+            <div class="calories-tag">980 kcal</div>
+          </div>
+          <div class="burger-body">
+            <div class="burger-name">SMASH DUPLO</div>
+            <div class="burger-desc">
+              Dois smash patties de <em>150g angus</em> prensados na chapa super
+              quente, queijo americano entre os dois, picles artesanal, mostarda
+              dijon, ketchup de tomate seco e cebola ao molho. Simples,
+              perfeito, viciante.
+            </div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+              <span>4.9 (312 avaliações)</span>
+            </div>
+            <div class="burger-footer">
+              <div class="price"><small>R$</small>48,90</div>
+              <button
+                class="add-btn"
+                onclick="addToCart('Smash Duplo', 48.9, this)"
+              >
+                <i class="fas fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FRANGO CROCANTE -->
+        <div class="burger-card">
+          <div class="burger-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1561758033-7e924f619b47?w=600&q=80"
+              alt="Frango Crocante"
+            />
+            <div class="calories-tag">590 kcal</div>
+          </div>
+          <div class="burger-body">
+            <div class="burger-name">FRANGO CROCANTE</div>
+            <div class="burger-desc">
+              Pão brioche, filé de peito empanado na panko e frito até dourar,
+              queijo muçarela derretido, repolho roxo marinado, pepino em
+              conserva, <em>molho buffalo picante</em> e maionese temperada.
+              Crocância garantida.
+            </div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="far fa-star"></i>
+              <span>4.4 (88 avaliações)</span>
+            </div>
+            <div class="burger-footer">
+              <div class="price"><small>R$</small>39,90</div>
+              <button
+                class="add-btn"
+                onclick="addToCart('Frango Crocante', 39.9, this)"
+              >
+                <i class="fas fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VEGGIE POWER -->
+        <div class="burger-card">
+          <div class="burger-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1609167830220-7164aa360951?w=600&q=80"
+              alt="Veggie Power"
+            />
+            <div class="calories-tag">420 kcal</div>
+          </div>
+          <div class="burger-body">
+            <div class="burger-name">VEGGIE POWER</div>
+            <div class="burger-desc">
+              Pão integral de sementes, hambúrguer de grão-de-bico e ervas
+              frescas, queijo vegano de castanha, espinafre refogado, tomate,
+              cebola roxa, <em>homus de beterraba</em> e molho tahine. Cheio de
+              sabor, zero culpa.
+            </div>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star-half-alt"></i>
+              <span>4.6 (63 avaliações)</span>
+            </div>
+            <div class="burger-footer">
+              <div class="price"><small>R$</small>36,90</div>
+              <button
+                class="add-btn"
+                onclick="addToCart('Veggie Power', 36.9, this)"
+              >
+                <i class="fas fa-plus"></i> Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================
+     BEBIDAS
+======================== -->
+    <div class="content-section" id="bebidas">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">BEBIDAS</span>
+          <span class="section-count">Refrigerantes</span>
+        </div>
+        <div class="drinks-grid">
+          <div class="drink-card">
+            <div class="drink-icon">🥤</div>
+            <div class="drink-name">Coca-Cola</div>
+            <div class="drink-desc">Lata 350ml gelada</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$7</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Coca-Cola', 7, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🥤</div>
+            <div class="drink-name">Pepsi</div>
+            <div class="drink-desc">Lata 350ml gelada</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$6</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Pepsi', 6, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍊</div>
+            <div class="drink-name">Fanta Laranja</div>
+            <div class="drink-desc">Lata 350ml gelada</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$6</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Fanta Laranja', 6, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🥤</div>
+            <div class="drink-name">Guaraná Antarctica</div>
+            <div class="drink-desc">Lata 350ml gelada</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$6</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Guaraná Antarctica', 6, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍋</div>
+            <div class="drink-name">Sprite</div>
+            <div class="drink-desc">Lata 350ml gelada</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$6</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Sprite', 6, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">⚡</div>
+            <div class="drink-name">Red Bull</div>
+            <div class="drink-desc">Lata 250ml energético</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$12</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Red Bull', 12, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================
+     CERVEJAS
+======================== -->
+    <div class="content-section" id="cervejas">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">CERVEJAS</span>
+          <span class="section-count">Geladas sempre</span>
+        </div>
+        <div class="drinks-grid">
+          <div class="drink-card">
+            <div class="drink-icon">🍺</div>
+            <div class="drink-name">Heineken</div>
+            <div class="drink-desc">Long neck 330ml</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$14</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Heineken', 14, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍺</div>
+            <div class="drink-name">Skol</div>
+            <div class="drink-desc">Lata 350ml</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$8</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Skol', 8, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍺</div>
+            <div class="drink-name">Corona</div>
+            <div class="drink-desc">Long neck 330ml</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$16</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Corona', 16, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍺</div>
+            <div class="drink-name">Brahma</div>
+            <div class="drink-desc">Lata 350ml</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$8</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Brahma', 8, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍺</div>
+            <div class="drink-name">Stella Artois</div>
+            <div class="drink-desc">Long neck 330ml</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$15</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Stella Artois', 15, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍺</div>
+            <div class="drink-name">Budweiser</div>
+            <div class="drink-desc">Long neck 330ml</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$13</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Budweiser', 13, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================
+     SODAS
+======================== -->
+    <div class="content-section" id="sodas">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">SODAS ARTESANAIS</span>
+          <span class="section-count">Feitas na casa</span>
+        </div>
+        <div class="drinks-grid">
+          <div class="drink-card">
+            <div class="drink-icon">🍋</div>
+            <div class="drink-name">Limonada Siciliana</div>
+            <div class="drink-desc">
+              Limão siciliano, hortelã e água com gás
+            </div>
+            <div class="drink-footer">
+              <div class="drink-price">R$14</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Limonada Siciliana', 14, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🫐</div>
+            <div class="drink-name">Frutas Vermelhas</div>
+            <div class="drink-desc">Morango, framboesa e blueberry</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$15</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Soda Frutas Vermelhas', 15, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🌸</div>
+            <div class="drink-name">Maracujá Rosa</div>
+            <div class="drink-desc">Maracujá, hibisco e gás natural</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$15</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Soda Maracujá Rosa', 15, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍍</div>
+            <div class="drink-name">Abacaxi com Gengibre</div>
+            <div class="drink-desc">Tropical e levemente picante</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$15</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Soda Abacaxi Gengibre', 15, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🍇</div>
+            <div class="drink-name">Uva com Lavanda</div>
+            <div class="drink-desc">Floral, elegante e refrescante</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$15</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Soda Uva Lavanda', 15, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="drink-card">
+            <div class="drink-icon">🌿</div>
+            <div class="drink-name">Pepino & Hortelã</div>
+            <div class="drink-desc">Soda refrescante, perfeita com burger</div>
+            <div class="drink-footer">
+              <div class="drink-price">R$14</div>
+              <button
+                class="add-drink-btn"
+                onclick="addToCart('Soda Pepino Hortelã', 14, this)"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 100px"></div>
+
+    <!-- FLOAT CTA -->
+    <button class="float-cta" id="floatCta" onclick="toggleCart()">
+      <i class="fas fa-bag-shopping"></i>
+      <span id="floatCtaText">Ver pedido</span>
+    </button>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ========================
+     CART DRAWER
+======================== -->
+    <div
+      class="cart-overlay"
+      id="cartOverlay"
+      onclick="handleOverlayClick(event)"
+    >
+      <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-handle"></div>
+        <div class="cart-header">
+          <div class="cart-title">MEU PEDIDO</div>
+          <button class="close-cart" onclick="toggleCart()">
+            <i class="fas fa-xmark"></i>
+          </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <div class="cart-empty">
+            <i class="fas fa-bag-shopping"></i>
+            Nenhum item ainda.<br />Adicione algo gostoso! 😋
+          </div>
+        </div>
+
+        <div class="cart-mesa">
+          <label for="mesaInput">Número da mesa</label>
+          <input type="number" id="mesaInput" placeholder="Ex: 1" min="1" />
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span class="cart-total-label">Total do pedido</span>
+            <span class="cart-total-val" id="cartTotal">R$ 0,00</span>
+          </div>
+          <button class="whatsapp-btn" onclick="sendWhatsApp()">
+            <i class="fab fa-whatsapp" style="font-size: 1.1rem"></i>
+            Enviar pedido via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
